@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.checks/
+*.zip
+*.log
+.env*
+!.env.example
+*.pem
+*.key
+.npmrc
+.DS_Store
+Thumbs.db
+Nagendra-Aperture-Satin.html
+tech_stack.md
+examples/
+tsconfig.examples.json

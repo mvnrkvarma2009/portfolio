@@ -1,0 +1,61 @@
+#projects article[hidden]{display:none!important}
+#projects article+article,#projects #work-1{padding-top:0;border:0;margin-top:0;scroll-margin-top:75px}
+#projects .workIndex{margin-bottom:clamp(44px,6vw,84px)}
+#projects .workIndex [aria-current] .cardTitle{color:#ff6658}
+#projects .workIndex [aria-current] .cover5{border-color:#ff5340}
+#projects .workIndex a:focus-visible{outline-offset:5px}
+#projects{padding-bottom:clamp(60px,7vw,96px)}
+.more details{border-top:1px solid var(--line);scroll-margin-top:70px}
+.more details:last-child{border-bottom:1px solid var(--line)}
+.more summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font:700 clamp(24px,3.2vw,48px)/1.12 var(--sans);letter-spacing:-.045em;padding:clamp(22px,3vw,44px) 0}
+.more summary:after{content:"+";font:400 30px Inter;color:#ff5446}
+.more details[open] summary:after{content:"−"}
+.more details[open]{padding-bottom:44px}
+.more #journey{display:block}
+.more #journey ol{width:100%}
+.more #journey h3{font:700 clamp(20px,2vw,30px) var(--sans)}
+.more #journey li{padding-block:20px}
+.more p{line-height:1.6;color:#c4c2c2}
+.cmd{display:none}
+.palette{width:min(92vw,480px);max-height:64svh;background:#121213;border:1px solid #ffffff30;border-radius:16px;padding:12px;overscroll-behavior:contain}
+.palette input{width:calc(100% - 45px);background:#1c1c1c;border-radius:8px;padding:13px;margin-bottom:10px}
+.closeCmd{float:right}
+.command{width:100%;text-align:left;padding:12px;border-radius:7px}
+.command[data-active=true],.command:hover{background:#421b16;color:#ff8879}
+.sitter img{width:83%;margin:1.4% auto 0;transform:none}
+.base .trigger{touch-action:none}
+.base button:focus-visible{outline-offset:3px}
+body:has(.scrub:not([hidden])):has(#work-0[hidden]) .jump{display:flex}
+@media(prefers-reduced-motion:no-preference){
+html:not(.paused) .instrument{animation:arrive .62s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes arrive{from{scale:.95;opacity:.25}to{scale:1;opacity:1}}
+html:not(.paused) #projects article:not([hidden]),html:not(.paused) .more details[open]>:not(summary){animation:enterFinal .36s ease-out both}
+@keyframes enterFinal{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(hover:hover){.actions .button{translate:var(--mx,0px) var(--my,0px);transition:translate .16s ease-out,background .2s}}
+}
+html.paused *,html.paused *:before,html.paused *:after{animation:none!important;transition:none!important}
+@media(max-width:760px){
+ .base .trigger{display:flex;font-size:0;gap:0;padding:10px}
+ .base .trigger svg{display:block;width:17px}
+ .base .inspect{font-size:10px;letter-spacing:.06em}
+ .base button{min-height:40px}
+ .base{gap:4px}
+ #projects .workIndex{margin-bottom:36px}
+ .more #journey li{padding-left:27px}
+}
+.shutter{position:absolute;inset:5%;aspect-ratio:1;pointer-events:none;transform-style:preserve-3d;--hole:44%;--offset:0%;--spin:0deg}
+.shutter i,.shutter b{position:absolute;display:block;inset:0;border-radius:50%}
+.shutter i{background:repeating-conic-gradient(#fff3 0 .4deg,transparent .4deg 3deg),conic-gradient(#29292b,#48484a,#19191c,#49494b,#222,#444447,#29292b);border:3px solid #343434;box-shadow:inset 0 0 0 4px #0b0b0c,inset 0 0 0 6px #f43824;mask-image:radial-gradient(circle,transparent 58%,#000 58.5%);translate:var(--offset)}
+.shutter i:last-child{translate:calc(-1 * var(--offset))}
+.shutter b{inset:7%;background:repeating-conic-gradient(from 12deg,#080809,#303035 10deg,#414145 23deg,#111 29deg,#ad493a 30deg);rotate:var(--spin);mask-image:radial-gradient(circle,transparent var(--hole),#000 calc(var(--hole) + 1%))}
+.mobileFlow .shutter{inset:0;margin:auto;height:90%}
+.instrument:has(.shutter) .sitter{box-shadow:none}
+@media(max-width:760px){
+ .base .trigger svg{display:none}
+ .base .trigger span{display:block;font:500 10px var(--mono);letter-spacing:0}
+ .base .trigger{padding:10px 1px}
+ .base .inspect svg{display:none}
+ .base button{font-size:10px;letter-spacing:.02em}
+}
+@media(max-width:360px){.base>a{display:none}.base button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.sequence *{animation:none!important;transition:none!important}}

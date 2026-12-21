@@ -1,0 +1,65 @@
+:root{scrollbar-color:#c83126 #100f10;scrollbar-width:thin;scrollbar-gutter:stable}
+*::-webkit-scrollbar{width:7px;height:7px}
+*::-webkit-scrollbar-thumb{border-radius:8px;background:#c83126}
+*::-webkit-scrollbar-track{background:#100f10}
+.jump{background:#0f0f10ed;box-shadow:0 5px 24px #0008}
+.jump .dockWork,.jump .dockContact{font:600 13px Inter,sans-serif}
+.jump .dockContact{color:#ff7064}
+.jump>button svg{color:#ff5346}
+#projects .workLinks{align-items:center;row-gap:14px}
+.expandProject,.showReel,.filmTop,.filmTop>div,.filmTitle,.filmTitle a,.filmNav,.filmNav button,.cuts{display:flex;align-items:center;gap:10px}
+.expandProject,.showReel{font:600 14px Inter,sans-serif;border-radius:30px;border:1px solid #ffffff40;padding:12px 17px;background:#141414}
+.showReel{margin:0 0 28px}
+.showReel svg,.expandProject svg,.filmTop svg,.filmTitle svg{color:#ff5143}
+.showReel:hover,.expandProject:hover{border-color:#ff5143;background:#36110f}
+.theater{margin:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;color:white;border-radius:0;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0%,#31120e 0%,transparent 60%),#080809}
+.theater[open]{display:flex;flex-direction:column}
+.filmTop,.filmTitle{justify-content:space-between}
+.filmTop,.filmNav{position:sticky;z-index:5;flex:none;background:#0c0c0df7}
+.filmTop{top:0;padding:8px 4vw;border-bottom:1px solid #ffffff20;text-transform:uppercase;letter-spacing:1.4px;font:12px var(--mono)}
+.filmTop button{padding:9px;background:#232324;border-radius:50%}
+.filmTop button:hover{background:#4c1c18}
+.filmFrame{margin:auto;width:min(92vw,1420px);padding:20px 0}
+.filmTitle{margin-bottom:18px}
+.filmTitle h2{font:800 clamp(28px,5svh,68px)/1 var(--display);letter-spacing:-.016em;text-transform:uppercase;margin:0}
+.filmTitle a{white-space:nowrap;font:600 14px Inter,sans-serif}
+.reel video{display:block;width:100%;height:min(51vw,calc(100svh - 300px));min-height:200px;object-fit:contain;background:black;border-radius:9px}
+.cuts{justify-content:center;gap:0;flex-wrap:wrap}
+.cuts button{font:13px var(--mono);padding:13px clamp(6px,2vw,30px);color:#aaa}
+.filmNav{bottom:0;justify-content:center;border-top:1px solid #ffffff21;padding-bottom:env(safe-area-inset-bottom)}
+.filmNav button{justify-content:center;padding:20px 3vw;font:600 15px Inter,sans-serif;color:#aaa;border-top:2px solid transparent}
+.filmNav small{font:12px var(--mono);color:#ff6558}
+.filmNav button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(#ff362322,transparent);color:white}
+.cuts button[aria-pressed=true],.filmNav button:hover,.cuts button:hover{color:#ff6758}
+.theater .gallery,.theater .memory{margin:0 auto;width:min(100%,1100px)}
+.theater .screen img{max-height:max(210px,calc(100svh - 345px));object-fit:contain}
+.theater .network{height:clamp(180px,27svh,310px)}
+.theater .memory p{font-size:clamp(15px,1.5vw,19px);line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+ .filmFrame{animation:frameIn .36s cubic-bezier(.2,.65,.3,1)}
+ @keyframes frameIn{from{clip-path:inset(8% 0);opacity:.45;transform:scale(.986)}to{clip-path:inset(0);opacity:1;transform:none}}
+}
+@media(min-width:1000px){
+ #projects{position:relative}
+ #projects>.showReel{position:absolute;right:0;transform:translateY(calc(-100% - 32px))}
+}
+@media(max-width:760px){
+ .jump .dockWork{display:none}
+ .jump .dockContact{font-size:12px}
+ .filmNav{gap:0}
+ .filmNav button{font-size:12px;gap:5px;padding:16px 8px}
+ .filmNav small{display:none}
+ .filmTitle a,.cuts button{font-size:11px;gap:4px}
+ .theater .network span,.theater .network button{font-size:clamp(9px,2.8vw,14px)}
+ .theater .network button{padding:8px}
+ .filmTop{font-size:10px}
+ .theater .memory .examples{flex-wrap:wrap}
+ .filmTitle h2{font-size:clamp(22px,6vw,34px)}
+}
+@media(max-width:760px){
+ #projects article .workLinks{column-gap:15px}
+ .workLinks .expandProject{padding:10px 12px;font-size:13px}
+ .workLinks .link{font-size:14px}
+ .filmFrame{width:94%}
+ .filmNav button{flex:1}
+}
